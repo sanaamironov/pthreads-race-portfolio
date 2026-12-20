@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <rect width="640" height="380" fill="#ffffff"/>
+  <text x="320" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">Two increments, one lost</text>
+
+  <!-- column headers -->
+  <text x="140" y="68" text-anchor="middle" font-weight="bold" fill="#1f5fa8">Thread A</text>
+  <text x="320" y="68" text-anchor="middle" font-weight="bold" fill="#1a1a1a">shared_counter</text>
+  <text x="500" y="68" text-anchor="middle" font-weight="bold" fill="#b5480e">Thread B</text>
+  <line x1="40" y1="80" x2="600" y2="80" stroke="#999"/>
+
+  <!-- time arrow -->
+  <line x1="20" y1="95" x2="20" y2="330" stroke="#666" stroke-width="2"/>
+  <polygon points="14,325 26,325 20,340" fill="#666"/>
+  <text x="20" y="360" text-anchor="middle" font-size="12" fill="#666">time</text>
+
+  <!-- rows -->
+  <g>
+    <rect x="70" y="95" width="140" height="32" rx="5" fill="#dbe8f7" stroke="#1f5fa8"/>
+    <text x="140" y="116" text-anchor="middle">load 41</text>
+    <text x="320" y="116" text-anchor="middle">41</text>
+  </g>
+  <g>
+    <rect x="430" y="140" width="140" height="32" rx="5" fill="#f9e1d3" stroke="#b5480e"/>
+    <text x="500" y="161" text-anchor="middle">load 41</text>
+    <text x="320" y="161" text-anchor="middle">41</text>
+  </g>
+  <g>
+    <rect x="70" y="185" width="140" height="32" rx="5" fill="#dbe8f7" stroke="#1f5fa8"/>
+    <text x="140" y="206" text-anchor="middle">add 1, store 42</text>
+    <text x="320" y="206" text-anchor="middle">42</text>
+  </g>
+  <g>
+    <rect x="430" y="230" width="140" height="32" rx="5" fill="#f9e1d3" stroke="#b5480e"/>
+    <text x="500" y="251" text-anchor="middle">add 1, store 42</text>
+    <text x="320" y="251" text-anchor="middle" font-weight="bold" fill="#b00020">42</text>
+  </g>
+
+  <line x1="40" y1="285" x2="600" y2="285" stroke="#999"/>
+  <text x="320" y="312" text-anchor="middle" fill="#1a1a1a">Two threads added 1. The counter went from 41 to 42, not 43.</text>
+</svg>
